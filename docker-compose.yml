@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  uno-app:
+    build: .
+    container_name: uno-multiplayer
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: uno
+      MYSQL_PASSWORD: uno_pass
+      MYSQL_DATABASE: uno
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: uno-mysql
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: uno
+      MYSQL_USER: uno
+      MYSQL_PASSWORD: uno_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: uno-phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: uno
+      PMA_PASSWORD: uno_pass
+    ports:
+      - '8080:80'
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
+

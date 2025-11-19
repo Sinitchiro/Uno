@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>UNO Multiplayer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="login-screen" class="screen active">
+        <div class="auth-card">
+          <h1>UNO Multiplayer</h1>
+          <p>Enter your name to join the next match (2–4 players).</p>
+          <input
+            type="text"
+            id="playerName"
+            placeholder="Player name"
+            maxlength="12"
+          />
+          <button id="joinBtn">Join Lobby</button>
+          <p id="loginError" class="error hidden"></p>
+        </div>
+      </section>
+
+      <section id="lobby-screen" class="screen hidden">
+        <div class="lobby-card">
+          <h2>Lobby</h2>
+          <p id="lobbyStatus">Waiting for players…</p>
+          <ul id="playerList"></ul>
+          <button id="startNowBtn" class="hidden">Start Game</button>
+          <p class="tip" id="lobbyTip">
+            Need at least two players. Click start when ready.
+          </p>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen hidden">
+        <header class="hud">
+          <div class="score">
+            <span id="turnIndicator">Waiting for game…</span>
+            <span id="statusMessage">—</span>
+          </div>
+          <div class="score board">
+            <span>Deck: <strong id="deckCount">0</strong></span>
+            <span>Pending Draw: <strong id="pendingDraw">0</strong></span>
+            <span>Direction: <strong id="directionIndicator">↻</strong></span>
+          </div>
+        </header>
+
+        <div class="cpu-box" id="otherPlayers"></div>
+
+        <div class="play-area">
+          <div class="draw-pile">
+            <img src="./images/back.png" alt="Draw pile" />
+            <button id="drawBtn">Draw</button>
+            <button id="endTurnBtn">Pass</button>
+          </div>
+
+          <div class="play-pile" id="discardPile">
+            <img src="./images/back.png" alt="Top card" class="empty" />
+          </div>
+
+          <div class="score game-info">
+            <span id="topCardLabel">Top Card: —</span>
+            <span id="activeColorLabel">Active Color: —</span>
+          </div>
+        </div>
+
+        <div class="player-box">
+          <div class="player-hand" id="playerHand"></div>
+        </div>
+
+        <div class="color-picker hidden" id="colorPicker">
+          <p>Select a color</p>
+          <div class="color-buttons">
+            <button class="red" data-color="red">Red</button>
+            <button class="yellow" data-color="yellow">Yellow</button>
+            <button class="green" data-color="green">Green</button>
+            <button class="blue" data-color="blue">Blue</button>
+          </div>
+        </div>
+
+        <div class="end-of-game hidden" id="winnerModal">
+          <p id="winnerMessage"></p>
+          <button id="playAgainBtn">Play Again</button>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+

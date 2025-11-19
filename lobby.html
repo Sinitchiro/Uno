@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNO Multiplayer – Lobby moved</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #00f5ff, #003b2f);
+        color: #09121a;
+      }
+      .card {
+        max-width: 520px;
+        width: 90%;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 28px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      a {
+        color: #0066ff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="card">
+      <h1>Lobby lives in the new app</h1>
+      <p>
+        This legacy lobby file has been replaced. The real-time lobby is bundled with the Socket.io client under
+        <code>/public/index.html</code>.
+      </p>
+      <p>
+        Please start the server (<code>npm start</code> or <code>docker compose up</code>) and open
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>.
+      </p>
+      <p>The page you're reading is only a reminder so we don't accidentally open the outdated prototype.</p>
+    </section>
+  </body>
+</html>

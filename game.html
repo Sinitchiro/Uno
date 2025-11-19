@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNO Multiplayer – Single game surface</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: #050f1e;
+        color: #f7f9ff;
+      }
+      .notice {
+        max-width: 640px;
+        padding: 40px;
+        border-radius: 24px;
+        background: rgba(15, 27, 58, 0.9);
+        border: 2px solid #00eaff;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      }
+      a {
+        color: #40f4ff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <article class="notice">
+      <h1>Looking for the game board?</h1>
+      <p>The playable UNO table now lives solely inside the Socket.io client served from <code>public/index.html</code>.</p>
+      <p>
+        Start the backend (<code>npm start</code> / <code>docker compose up</code>) and head to
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer">http://localhost:3000</a>.
+      </p>
+      <p>This legacy file was retired to prevent running two conflicting frontends.</p>
+    </article>
+  </body>
+</html>
